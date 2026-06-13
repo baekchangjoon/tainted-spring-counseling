@@ -1,0 +1,30 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: counseling-service
+  data:
+    redis:
+      host: localhost
+      port: 6379
+      database: 2
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: counseling-service
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+  webflux:
+    problemdetails:
+      enabled: true
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+services:
+  mindgraph:
+    url: http://localhost:8083
+  community:
+    url: http://localhost:8085
