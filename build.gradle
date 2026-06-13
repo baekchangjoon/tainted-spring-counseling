@@ -37,6 +37,8 @@ dependencies {
     testImplementation 'org.testcontainers:junit-jupiter'
     testImplementation 'org.testcontainers:kafka'
     testImplementation 'io.rest-assured:rest-assured'
+    // Fix for macOS aarch64: Netty DNS resolver native library
+    testImplementation 'io.netty:netty-resolver-dns-native-macos:4.1.116.Final:osx-aarch_64'
 }
 
 tasks.named('test') {
