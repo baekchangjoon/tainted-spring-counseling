@@ -1,0 +1,13 @@
+spring:
+  data:
+    redis:
+      host: redis
+      port: 6379
+      database: 2
+  kafka:
+    bootstrap-servers: kafka:29092
+services:
+  mindgraph:
+    url: ${SERVICES_MINDGRAPH_URL:http://mindgraph:8083}
+  community:
+    url: ${SERVICES_COMMUNITY_URL:http://community:8085}
