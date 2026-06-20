@@ -1,0 +1,71 @@
+{
+  "sutId" : "counseling",
+  "commitSha" : "unknown",
+  "endpoints" : [ ],
+  "paths" : [ ],
+  "sql" : [ ],
+  "tables" : [ ],
+  "mappers" : [ ],
+  "httpCalls" : [ ],
+  "wsEndpoints" : [ ],
+  "wsExchanges" : [ ],
+  "kafkaConsumers" : [ {
+    "id" : "kafka-graph-updated",
+    "topic" : "graph.updated",
+    "groupId" : null,
+    "handlerClass" : "com.tainted.counseling.kafka.CounselingKafkaConsumer",
+    "handlerMethod" : "onGraphUpdated",
+    "payloadType" : "com.tainted.counseling.kafka.GraphUpdatedEvent"
+  }, {
+    "id" : "kafka-post-created",
+    "topic" : "post.created",
+    "groupId" : null,
+    "handlerClass" : "com.tainted.counseling.kafka.CounselingKafkaConsumer",
+    "handlerMethod" : "onPostCreated",
+    "payloadType" : "com.tainted.counseling.kafka.PostCreatedEvent"
+  } ],
+  "kafkaExchanges" : [ {
+    "id" : "kafka-graph-updated-x1",
+    "kafkaConsumerId" : "kafka-graph-updated",
+    "topic" : "graph.updated",
+    "payload" : {
+      "eventId" : "sample-eventId",
+      "userId" : "sample-userId",
+      "diaryId" : "sample-diaryId",
+      "nodeCount" : 1,
+      "occurredAt" : "sample-occurredAt"
+    },
+    "capturedSqlIds" : [ ],
+    "variant" : false
+  }, {
+    "id" : "kafka-graph-updated-missing",
+    "kafkaConsumerId" : "kafka-graph-updated",
+    "topic" : "graph.updated",
+    "payload" : { },
+    "capturedSqlIds" : [ ],
+    "variant" : true
+  }, {
+    "id" : "kafka-post-created-x1",
+    "kafkaConsumerId" : "kafka-post-created",
+    "topic" : "post.created",
+    "payload" : {
+      "eventId" : "sample-eventId",
+      "postId" : "sample-postId",
+      "userId" : "sample-userId",
+      "category" : "sample-category",
+      "moodEmoji" : "sample-moodEmoji",
+      "occurredAt" : "sample-occurredAt"
+    },
+    "capturedSqlIds" : [ ],
+    "variant" : false
+  }, {
+    "id" : "kafka-post-created-missing",
+    "kafkaConsumerId" : "kafka-post-created",
+    "topic" : "post.created",
+    "payload" : { },
+    "capturedSqlIds" : [ ],
+    "variant" : true
+  } ],
+  "seeds" : [ ],
+  "capturedEventEmits" : [ ]
+}
