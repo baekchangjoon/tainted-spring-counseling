@@ -1,0 +1,6 @@
+{
+  "endpoints" : [ ],
+  "coveredAppBranches" : 2,
+  "totalAppBranches" : 10,
+  "coveredAppClasses" : [ "com.tainted.counseling.kafka.CounselingKafkaConsumer" ]
+}
